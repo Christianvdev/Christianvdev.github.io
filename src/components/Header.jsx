@@ -24,7 +24,6 @@ export default function Header() {
         <div className="container nav">
           <a href="#" className="logo">{content.firstName}<span className="accent">.</span></a>
           <nav className="nav-links">{links}</nav>
-          <span className="pill lang">English ▾</span>
           <button className="burger" aria-label="Menu" onClick={() => setMenuOpen(!menuOpen)}>☰</button>
         </div>
       </header>
