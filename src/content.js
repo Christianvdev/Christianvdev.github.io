@@ -44,7 +44,7 @@ export const content = {
   ],
 
   timeline: [
-    { year: "Internship", text: "Springer Capital — Software & Network Engineer Intern (3-month fixed-term internship). Built Django REST Framework serializers and services-schema refactors, plus Flask microservices integrating Notion, HubSpot, and Microsoft data extraction.", checks: [], images: [] },
+    { year: "Apr–Jul 2025", text: "Springer Capital — Software & Network Engineer Intern (3-month fixed-term internship). Built Django REST Framework serializers and services-schema refactors, plus Flask microservices integrating Notion, HubSpot, and Microsoft data extraction.", checks: [], images: [] },
     { year: "2026", text: "Shipped a motocross tracking application. Ran ads on Tiktok and Youtube, which brought in real users.", checks: [], images: [] },
     { year: "2025", text: "Developed a fitness tracking app", checks: ["Keeps track of workouts", "Log sets, reps, and activity"], images: [] },
     { year: "Early 2024", text: "Started my first real game development project! Worked on:", checks: ["Vehicle physics", "Drag and tyre slip", "implementing game design tactics"], images: [] },
