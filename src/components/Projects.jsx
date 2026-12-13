@@ -37,7 +37,7 @@ export default function Projects() {
                   <span className="btn btn-disabled" aria-disabled="true">Live demo unavailable</span>
                 )}
                 <a className="btn btn-ghost" href={project.repoUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-              </div>          </a>
+              </div>
             </div>
           </Reveal>
         ))}
