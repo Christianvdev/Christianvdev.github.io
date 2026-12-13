@@ -84,7 +84,7 @@ export default function Hero() {
                   <span className="line-number">5</span>
                   <code>
                     <span className="syntax-property">database</span>:{" "}
-                    <span className="syntax-string">"PostgreSQL"</span>,
+                    <span className="syntax-string">"SQLite (MotoTracker)"</span>,
                   </code>
                 </div>
 
