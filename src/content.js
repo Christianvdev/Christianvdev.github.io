@@ -23,7 +23,7 @@ export const content = {
   ],
 
   education: [
-    { title: "High school", dates: "", school: "TEC Connections Academy", honor: "" },
+    { title: "High school", dates: "", school: "MassCA", honor: "" },
     { title: "IT Customer Support Basics", dates: "September 2025", school: "Cisco Networking Academy", honor: "" },
   ],
 
