@@ -29,7 +29,7 @@ export default function Bento() {
 
           <Reveal className="card b-third">
             <div className="big-emoji">🧑‍💻</div>
-            <p className="muted small">Fluent in English, learning German, and spanish.</p>
+            <p className="muted small">Fluent in English, learning German and Spanish.</p>
           </Reveal>
 
           <Reveal className="card b-half">

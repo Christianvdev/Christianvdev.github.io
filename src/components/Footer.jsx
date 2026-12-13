@@ -36,7 +36,6 @@ export default function Footer() {
 
       <footer>
         <div className="container">
-          <a className="accent" href="#">Peer through my personal life</a>
           <Social />
           <p className="muted small">{content.name}</p>
         </div>

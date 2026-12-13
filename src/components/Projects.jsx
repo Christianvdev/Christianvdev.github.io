@@ -30,17 +30,14 @@ export default function Projects() {
 
               <Chips items={project.tech} />
 
-              <a
-                className="btn btn-ghost"
-                href={project.url}
-                rel="noopener noreferrer"
-              >
-                <span className="roll">
-                  <span>{project.cta}</span>
-                  <span>{project.cta}</span>
-                </span>{" "}
-                ↗
-              </a>
+              <div className="project-actions">
+                {project.liveUrl ? (
+                  <a className="btn btn-primary" href={project.liveUrl} target="_blank" rel="noopener noreferrer">Live demo ↗</a>
+                ) : (
+                  <span className="btn btn-disabled" aria-disabled="true">Live demo unavailable</span>
+                )}
+                <a className="btn btn-ghost" href={project.repoUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>          </a>
             </div>
           </Reveal>
         ))}

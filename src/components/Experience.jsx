@@ -30,9 +30,7 @@ export default function Experience() {
               {item.checks.length > 0 && (
                 <ul>{item.checks.map((check) => <li key={check}>✅ {check}</li>)}</ul>
               )}
-              <div className="t-gallery">
-                {item.images.map((img, i) => <div key={i}>{img}</div>)}
-              </div>
+              {item.images.length > 0 && <div className="t-gallery">{item.images.map((img, i) => <div key={i}>{img}</div>)}</div>}
             </Reveal>
           ))}
         </div>
