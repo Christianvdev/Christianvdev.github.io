@@ -10,7 +10,7 @@ export default function Education() {
           {content.education.map((item) => (
             <Reveal as="article" className="card edu" key={item.title}>
               <h4>{item.title}</h4>
-              <div className="date">{item.dates}</div>
+              {item.dates && <div className="date">{item.dates}</div>}
               <div>{item.school}</div>
             </Reveal>
           ))}
