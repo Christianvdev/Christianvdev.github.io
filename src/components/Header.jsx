@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { content } from "../content";
+import SnowToggle from "./SnowToggle";
 
-export default function Header() {
+export default function Header({ snowing, onToggleSnow }) {
   const [scrolled, setScrolled] = useState(false); // has the page scrolled?
   const [menuOpen, setMenuOpen] = useState(false); // is the mobile menu open?
 
@@ -24,6 +25,7 @@ export default function Header() {
         <div className="container nav">
           <a href="#" className="logo">{content.firstName}<span className="accent">.</span></a>
           <nav className="nav-links">{links}</nav>
+          <SnowToggle enabled={snowing} onToggle={onToggleSnow} />
           <button className="burger" aria-label="Menu" onClick={() => setMenuOpen(!menuOpen)}>☰</button>
         </div>
       </header>

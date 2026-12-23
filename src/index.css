@@ -24,6 +24,11 @@
   --glow: rgba(0, 255, 153, 0.25);
   --soft: rgba(0, 255, 153, 0.08);
 
+  --ice: #9fd8ff;
+  --ice-glow: rgba(125, 190, 255, 0.14);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
   --radius: 28px;
 }
 
@@ -298,23 +303,6 @@ section {
 }
 
 
-/* Fade-up when scrolled into view (see Reveal.jsx) */
-
-.reveal {
-  opacity: 0;
-  transform: translateY(28px);
-
-  transition:
-    opacity 0.6s ease-out,
-    transform 0.6s ease-out;
-}
-
-.reveal.in {
-  opacity: 1;
-  transform: none;
-}
-
-
 /* =========================================================
    5. HEADER
    ========================================================= */
@@ -344,10 +332,11 @@ header.site.scrolled {
 
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 16px;
 }
 
 .logo {
+  margin-right: auto;
   font-weight: 700;
   font-size: 22px;
 }
@@ -910,11 +899,6 @@ header.site.scrolled {
 
   overflow: hidden;
 
-  transition: border-color 0.25s;
-}
-
-.project:hover {
-  border-color: rgba(0, 255, 153, 0.4);
 }
 
 .shot {
@@ -945,10 +929,6 @@ header.site.scrolled {
   display: block;
 
   object-fit: contain;
-}
-
-.project:hover .shot {
-  transform: rotate(0) scale(1.03);
 }
 
 .project h3 {
@@ -1189,7 +1169,7 @@ header.site.scrolled {
 }
 
 footer {
-  padding: 40px 0 120px;
+  padding: 40px 0 56px;
 
   border-top: 1px solid var(--border);
 
@@ -1203,7 +1183,213 @@ footer .social {
 
 
 /* =========================================================
-   12. RESPONSIVE
+   12. ATMOSPHERE & INTERACTIONS
+   ========================================================= */
+
+/* Ambient lighting */
+
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambient-light {
+  position: absolute;
+  width: 90vmax;
+  height: 90vmax;
+  border-radius: 50%;
+
+  translate: 0 calc(var(--scroll, 0) * var(--depth, 0px));
+  animation: drift 34s ease-in-out infinite alternate;
+}
+
+.ambient-emerald {
+  top: -45vmax;
+  left: -35vmax;
+  background: radial-gradient(closest-side, rgba(0, 255, 153, 0.11), transparent);
+  --depth: 0.03px;
+}
+
+.ambient-ice {
+  top: -15vmax;
+  right: -50vmax;
+  background: radial-gradient(closest-side, var(--ice-glow), transparent);
+  animation-duration: 46s;
+  animation-delay: -12s;
+  --depth: -0.02px;
+}
+
+.ambient-low {
+  bottom: -60vmax;
+  left: -10vmax;
+  background: radial-gradient(closest-side, rgba(0, 200, 190, 0.09), transparent);
+  animation-duration: 58s;
+  animation-delay: -30s;
+}
+
+@keyframes drift {
+  to {
+    transform: translate3d(8vmax, 6vmax, 0) scale(1.12);
+  }
+}
+
+
+/* Section dividers */
+
+main > section + section {
+  background-image: linear-gradient(90deg, transparent, rgba(159, 216, 255, 0.16), rgba(0, 255, 153, 0.14), transparent);
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+}
+
+.cta {
+  background:
+    linear-gradient(90deg, transparent, rgba(159, 216, 255, 0.16), rgba(0, 255, 153, 0.14), transparent) top / 100% 1px no-repeat,
+    radial-gradient(ellipse at 20% 100%, var(--ice-glow), transparent 55%),
+    radial-gradient(ellipse at 50% 100%, rgba(0, 255, 153, 0.22), transparent 60%);
+}
+
+
+/* Snow */
+
+.snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.snow-toggle {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+
+  display: grid;
+  place-items: center;
+
+  padding: 0;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--dim);
+  cursor: pointer;
+
+  transition: color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.snow-toggle[aria-pressed="true"] {
+  color: var(--ice);
+  border-color: rgba(159, 216, 255, 0.4);
+  box-shadow: 0 0 18px var(--ice-glow);
+}
+
+.snow-toggle:hover {
+  color: #fff;
+  border-color: var(--border-strong);
+}
+
+
+/* Cursor glow */
+
+.cursor-glow {
+  position: fixed;
+  top: -280px;
+  left: -280px;
+  z-index: 44;
+
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    closest-side,
+    rgba(0, 255, 153, 0.075),
+    rgba(90, 180, 255, 0.04) 50%,
+    transparent
+  );
+
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+
+.cursor-glow.visible {
+  opacity: 1;
+}
+
+
+/* Hero parallax */
+
+.portrait-wrap::before {
+  translate: 0 calc(min(var(--scroll, 0), 700) * 0.08px);
+}
+
+.code-profile {
+  translate: 0 calc(min(var(--scroll, 0), 700) * 0.03px);
+}
+
+
+/* Project cards */
+
+.shot img {
+  transition: scale 0.6s var(--ease), filter 0.6s var(--ease);
+}
+
+.project {
+  transition: transform 0.35s var(--ease), border-color 0.35s, box-shadow 0.35s;
+}
+
+@media (hover: hover) {
+  .project:hover {
+    transform: translateY(-6px);
+    border-color: rgba(0, 255, 153, 0.45);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5), 0 0 34px rgba(0, 255, 153, 0.1), 0 0 60px var(--ice-glow);
+  }
+
+  .project:hover .shot {
+    transform: rotate(0) scale(1.02);
+  }
+
+  .project:hover .shot img {
+    scale: 1.03;
+    filter: brightness(1.08);
+  }
+}
+
+.project:focus-within {
+  border-color: rgba(0, 255, 153, 0.45);
+  box-shadow: 0 0 34px rgba(0, 255, 153, 0.1), 0 0 60px var(--ice-glow);
+}
+
+.project:focus-within .shot {
+  transform: rotate(0);
+}
+
+
+/* Scroll reveal */
+
+[data-reveal="hidden"] {
+  opacity: 0;
+  translate: 0 24px;
+}
+
+[data-reveal="in"] {
+  transition:
+    opacity 0.7s var(--ease),
+    translate 0.7s var(--ease),
+    transform 0.35s var(--ease),
+    border-color 0.35s,
+    box-shadow 0.35s;
+}
+
+
+/* =========================================================
+   13. RESPONSIVE
    ========================================================= */
 
 @media (min-width: 640px) {
@@ -1323,13 +1509,14 @@ footer .social {
 /* People who prefer less motion get no animations */
 
 @media (prefers-reduced-motion: reduce) {
-  * {
-    animation: none !important;
-    transition: none !important;
+  html {
+    scroll-behavior: auto;
   }
 
-  .reveal {
-    opacity: 1;
-    transform: none;
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
