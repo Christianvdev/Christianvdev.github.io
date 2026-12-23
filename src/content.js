@@ -1,11 +1,18 @@
 // ALL TEXT ON THE SITE LIVES HERE. Edit these values to make the portfolio yours.
 
+const projects = [
+  { title: "CodeNest", description: "CodeNest is a lightweight, browser-based HTML, CSS, and JavaScript playground built with React, TypeScript, Vite, and Monaco Editor. Write code in separate files, run it in a sandboxed preview, and inspect basic console output without creating a local project.",tech: ["React", "JS", "Monaco"], image: "/Codenest.png", liveUrl:"https://codenesteditor.netlify.app/", repoUrl:"https://github.com/Christianvdev/CodeNest"},
+  { title: "Motocross tracker", description: "A full-stack motorcycle maintenance platform for tracking bike hours, service history, parts, and maintenance records.", tech: ["React", "Django", "JS", "Py"], image: "/Mototracker.png", liveUrl:null, repoUrl:"https://github.com/Christianvdev/MotoApp" },
+  { title: "AI Job organizer", description: "A full-stack job tracking platform for organizing applications, job descriptions, requirements, notes, and AI-assisted analysis.", tech: ["React", "Django", "JS", "Py"], image: "/Jobtracker.png", liveUrl:null, repoUrl:"https://github.com/Christianvdev/JobTracker" },
+  { title: "Fitness tracker", description: "A full-stack fitness application for tracking workouts, exercises, and personal training progress with secure user accounts.", tech: ["React", "Django", "JS", "Py"], image: "/Fitnesstracker.png", liveUrl:null, repoUrl:"https://github.com/Christianvdev/FitnessApp"},
+];
+
 export const content = {
   name: "Christian",
   firstName: "Christian",
   lastName: "Vaz",
-  role: "Fullstack Developer",
-  tagline: "Pragmatic, delivery oriented | Software development | United States",
+  role: "Full-Stack Developer",
+  tagline: "Full-stack developer building practical software products, backend systems, and API integrations.",
   email: "Christiantech77@gmail.com",
   // Header links. "Contact" scrolls down to the "Let's Talk" section (id="contact").
   nav: [
@@ -17,8 +24,8 @@ export const content = {
 ],
 
   stats: [
-    { label: "Years of experience", value: 2 },
-    { label: "Projects worked on", value: 6 },
+    { label: "Programming since", value: 2023, count: false },
+    { label: "Featured projects", value: projects.length },
     { label: "Projects deployed", value: 2 },
   ],
 
@@ -30,15 +37,10 @@ export const content = {
   hellos: ["Hello", "こんにちは", "Сайн уу", "Bonjour", "你好", "Hallo", "안녕", "Hola", "Ciao", "Привет", "नमस्ते", "مرحبا"],
   stack: ["React", "Django", "REST", "JS", "Postgres"],
 
-  projects: [
-    { title: "Motocross tracker", description: "A full-stack motorcycle maintenance platform for tracking bike hours, service history, parts, and maintenance records.", tech: ["React", "Django", "JS", "Py"], image: "/Mototracker.png", liveUrl:null, repoUrl:"https://github.com/Christianvdev/MotoApp" },
-    { title: "AI Job organizer", description: "A full-stack job tracking platform for organizing applications, job descriptions, requirements, notes, and AI-assisted analysis.", tech: ["React", "Django", "JS", "Py"], image: "/Jobtracker.png", liveUrl:null, repoUrl:"https://github.com/Christianvdev/JobTracker" },
-    { title: "Fitness tracker", description: "A full-stack fitness application for tracking workouts, exercises, and personal training progress with secure user accounts.", tech: ["React", "Django", "JS", "Py"], image: "/Fitnesstracker.png", liveUrl:null, repoUrl:"https://github.com/Christianvdev/FitnessApp"},
-    {title:"CodeNest", description:"CodeNest is a lightweight, browser-based HTML, CSS, and JavaScript playground built with React, TypeScript, Vite, and Monaco Editor. Write code in separate files, run it in a sandboxed preview, and inspect basic console output without creating a local project.",tech:["React", "JS", "Monaco"], image: "/Codenest.png", liveUrl:"https://codenesteditor.netlify.app/", repoUrl:"https://github.com/Christianvdev/CodeNest"},
-  ],
+  projects,
 
   roles: [
-    { icon: "💻", title: "Full-stack Developer", text: "Builds end-to-end web applications with React, TypeScript, Django, REST APIs, and relational databases." },
+    { icon: "💻", title: "Full-Stack Developer", text: "Builds end-to-end web applications with React, TypeScript, Django, REST APIs, and relational databases." },
     { icon: "🔌", title: "Software & Network Engineer", text: "Develops backend services and integrations, including Django REST Framework APIs and Flask-based data extraction services." },
     { icon: "🛠️", title: "IT Support & PC Repair", text: "Troubleshoots Windows, hardware, firmware, Wi-Fi, and printers; builds, upgrades, and repairs desktop PCs." },
   ],

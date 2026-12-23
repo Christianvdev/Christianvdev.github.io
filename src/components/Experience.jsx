@@ -5,7 +5,7 @@ export default function Experience() {
   return (
     <section>
       <div className="container">
-        <h2 className="h2">My <span className="accent">Experience</span></h2>
+        <Reveal as="h2" className="h2">My <span className="accent">Experience</span></Reveal>
 
         {/* Four role cards */}
         <div className="roles">

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { content } from "../content";
 import Social from "./Social";
+import Reveal from "./Reveal";
 
 // Contains the big "Let's Talk" block (the header's Contact link scrolls here)
 // and the thin footer below it.
@@ -22,7 +23,7 @@ export default function Footer() {
   return (
     <>
       <section className="cta grid-bg" id="contact">
-        <div className="container">
+        <Reveal className="container">
           <h2>Let's <span className="accent">Talk</span></h2>
           <p>{content.ctaText}</p>
           <div className="contact-email">{content.email}</div>
@@ -31,7 +32,7 @@ export default function Footer() {
             <a className="btn btn-ghost" href={gmailUrl} target="_blank" rel="noreferrer">Open in Gmail</a>
             <button className="btn btn-ghost" onClick={copyEmail}>{copied ? "✓ Copied!" : "Copy email"}</button>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       <footer>

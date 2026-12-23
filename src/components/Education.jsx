@@ -5,7 +5,7 @@ export default function Education() {
   return (
     <section>
       <div className="container">
-        <h2 className="h2">My <span className="accent">Education</span></h2>
+        <Reveal as="h2" className="h2">My <span className="accent">Education</span></Reveal>
         <div className="edu-grid">
           {content.education.map((item) => (
             <Reveal as="article" className="card edu" key={item.title}>
