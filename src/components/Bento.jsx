@@ -19,7 +19,7 @@ export default function Bento() {
   return (
     <section className="grid-bg">
       <div className="container">
-        <h2 className="h2">Short <span className="accent">Profile</span></h2>
+        <Reveal as="h2" className="h2">Short <span className="accent">Profile</span></Reveal>
         <div className="bento">
 
           <Reveal className="card b-wide">
@@ -49,7 +49,7 @@ export default function Bento() {
 
           <Reveal className="card b-third">
             <div className="chip big-chip">🏅</div>
-            <h3 className="h3-small">Fullstack & Backend developer</h3>
+            <h3 className="h3-small">Full-Stack & Backend Developer</h3>
           </Reveal>
 
           <Reveal className="card b-wide">

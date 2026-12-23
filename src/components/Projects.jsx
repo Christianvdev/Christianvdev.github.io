@@ -6,10 +6,10 @@ export default function Projects() {
   return (
     <section>
       <div className="container">
-        <h2 className="h2">
+        <Reveal as="h2" className="h2">
           A small selection of{" "}
           <span className="accent">recent projects</span>
-        </h2>
+        </Reveal>
 
         {content.projects.map((project) => (
           <Reveal

@@ -1,8 +1,14 @@
 import { content } from "../content";
+import { FINE_POINTER, REDUCED_MOTION, useMediaQuery, useScrollVar } from "../hooks";
 import Social from "./Social";
 import Counter from "./Counter";
 
 export default function Hero() {
+  // Parallax is for desktop only, and off for reduced motion.
+  const finePointer = useMediaQuery(FINE_POINTER);
+  const reducedMotion = useMediaQuery(REDUCED_MOTION);
+  const parallaxRef = useScrollVar(finePointer && !reducedMotion);
+
   return (
     <section className="hero">
       <div className="container">
@@ -12,8 +18,8 @@ export default function Hero() {
             <span className="pill neon">{content.role}</span>
 
             <h1>
-              Hello I'm <span className="name">{content.firstName}</span>{" "}
-              {content.lastName}
+              Hello, I'm <span className="name">{content.firstName}</span>{" "}
+              {content.lastName}.
             </h1>
 
             <p className="tagline">{content.tagline}</p>
@@ -32,7 +38,7 @@ export default function Hero() {
           </div>
 
           {/* Right side: developer stack */}
-          <div className="portrait-wrap">
+          <div className="portrait-wrap" ref={parallaxRef}>
             <div
               className="code-profile"
               aria-label="Christian backend development stack"
@@ -150,7 +156,7 @@ export default function Hero() {
         <div className="stats">
           {content.stats.map((stat) => (
             <div className="stat" key={stat.label}>
-              <Counter target={stat.value} />
+              {stat.count === false ? <b>{stat.value}</b> : <Counter target={stat.value} />}
               <span>{stat.label}</span>
             </div>
           ))}
